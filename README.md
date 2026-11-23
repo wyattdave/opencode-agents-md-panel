@@ -2,7 +2,28 @@
 
 An OpenCode Desktop plugin for viewing and editing `AGENTS.md` instructions and Markdown agent definitions, and seeing which child agents are registered for a workspace.
 
-## Install from GitHub
+## Install from npm
+
+With [OpenCode Desktop V2](https://opencode.ai/) and the OpenCode CLI, run:
+
+```sh
+opencode plugin add opencode-agents-md-panel
+```
+
+If the CLI isn't on your PATH, add [`opencode-agents-md-panel`](https://www.npmjs.com/package/opencode-agents-md-panel) to the `plugins` array in your global `~/.config/opencode/opencode.jsonc` (or `opencode.json`), keeping any existing entries:
+
+```jsonc
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugins": ["opencode-agents-md-panel"]
+}
+```
+
+OpenCode downloads the prebuilt plugin. No `npm install`, Git clone, or build is needed. Once it loads, open **Settings → AGENTS.md**. If you're switching from a local checkout, replace its plugin entry rather than adding a second one, and keep any options you want to retain.
+
+To update manually, run `opencode plugin update opencode-agents-md-panel`. To uninstall, remove the entry from your global config or run `opencode plugin remove opencode-agents-md-panel`.
+
+## Build and install from source
 
 Requires Node.js 22+ to build and OpenCode Desktop V2 to run.
 
@@ -17,6 +38,7 @@ Add the checkout's absolute path to the `plugins` array in `~/.config/opencode/o
 
 ```jsonc
 {
+  "$schema": "https://opencode.ai/config.json",
   "plugins": ["/absolute/path/to/opencode-agents-md-panel"]
 }
 ```
@@ -38,8 +60,9 @@ Missing `AGENTS.md` creation targets are marked **not created**. The panel doesn
 
 ```jsonc
 {
+  "$schema": "https://opencode.ai/config.json",
   "plugins": [{
-    "package": "/absolute/path/to/opencode-agents-md-panel",
+    "package": "opencode-agents-md-panel",
     "options": {
       "extraAgentDirectories": ["/absolute/path/to/shared/agents"]
     }
@@ -47,7 +70,7 @@ Missing `AGENTS.md` creation targets are marked **not created**. The panel doesn
 }
 ```
 
-Extra files appear separately. Adding a folder here does not register those agents or synchronize them with copies installed elsewhere. Only point the option at trusted, dedicated agent folders. Linked paths are not supported.
+Replace the existing plugin entry with this object; if you installed from source, keep your checkout path as `package`. Extra files appear separately. Adding a folder here does not register those agents or synchronize them with copies installed elsewhere. Only point the option at trusted, dedicated agent folders. Linked paths are not supported.
 
 ## Features
 

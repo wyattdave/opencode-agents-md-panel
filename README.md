@@ -23,15 +23,14 @@ OpenCode downloads the prebuilt plugin. No `npm install`, Git clone, or build is
 
 To update manually, run `opencode plugin update opencode-agents-md-panel`. To uninstall, remove the entry from your global config or run `opencode plugin remove opencode-agents-md-panel`.
 
-## Build and install from source
+## Install from source
 
-Requires Node.js 22+ to build and OpenCode Desktop V2 to run.
+Requires Node.js 22+ and OpenCode Desktop V2 (v2.6.0+). No build step is needed for the GUI plugin.
 
 ```sh
 git clone https://github.com/wyattdave/opencode-agents-md-panel.git
 cd opencode-agents-md-panel
 npm ci
-npm run build
 ```
 
 Add the checkout's absolute path to the `plugins` array in `~/.config/opencode/opencode.jsonc`, preserving existing entries:
@@ -74,7 +73,7 @@ Replace the existing plugin entry with this object; if you installed from source
 
 ## Features
 
-- Inline editor with `Ctrl+S` / `Cmd+S` to save and unsaved-changes confirmation.
+- Inline monospace editor with line numbers, `Mod+Enter` to save, and unsaved-changes confirmation.
 - Workspace switcher when multiple projects are open.
 - Copy file path and reveal in file manager actions.
 - Edits are limited to the panel's discovered file set, with a 512 KiB per-file limit.
@@ -85,7 +84,6 @@ Replace the existing plugin entry with this object; if you installed from source
 npm ci
 npm run typecheck
 npm test
-npm run build
 ```
 
 ## License

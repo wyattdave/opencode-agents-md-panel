@@ -1,0 +1,16 @@
+#:schema ../node_modules/@opencode/plugin/gui-experimental/plugin.schema.json
+id = "opencode-agents-md"
+name = "AGENTS.md"
+version = "0.2.0"
+contract = "1.20"
+description = "View and edit AGENTS.md instructions, registered child agents, and Markdown agent definitions."
+capabilities = ["server-write"]
+license = "MIT"
+homepage = "https://github.com/wyattdave/opencode-agents-md-panel#readme"
+
+[[settings_search]]
+id = "agents-md"
+page = "agents-md"
+title = "AGENTS.md"
+description = "View instruction files, child agents, and Markdown agent definitions."
+keywords = "agents agents.md subagents child agents claude claude.md instructions rules memory global project"

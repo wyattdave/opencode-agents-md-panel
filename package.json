@@ -1,6 +1,6 @@
 {
   "name": "opencode-agents-md-panel",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "OpenCode Desktop settings page for AGENTS.md, child agents, and Markdown agent definitions.",
   "repository": {
     "type": "git",
@@ -12,10 +12,10 @@
   "exports": {
     ".": "./index.mjs",
     "./rpc": "./rpc.mjs",
-    "./gui-experimental": "./dist/gui-experimental.cjs"
+    "./gui-experimental": "./gui/plugin.toml"
   },
   "files": [
-    "dist",
+    "gui",
     "index.mjs",
     "rpc.mjs",
     "instructions.mjs",
@@ -23,21 +23,16 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "vite build",
-    "dev": "vite build --watch",
     "test": "node --test test/*.test.mjs",
-    "typecheck": "tsc --noEmit",
-    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p gui/tsconfig.json",
+    "prepublishOnly": "npm run typecheck && npm test"
   },
   "dependencies": {
-    "@opencode/plugin": "2.2.1"
+    "@opencode/plugin": "^2.6.0"
   },
   "devDependencies": {
     "@types/node": "^24.10.0",
-    "solid-js": "^1.9.17",
-    "typescript": "^5.9.3",
-    "vite": "^7.3.7",
-    "vite-plugin-solid": "^2.11.10"
+    "typescript": "^5.9.3"
   },
   "keywords": [
     "opencode",
